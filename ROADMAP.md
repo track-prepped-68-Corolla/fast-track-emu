@@ -25,10 +25,16 @@ emulator from Steam with EmuDeck's configs applied.
 ### Module correctness
 - [ ] Remove `lib.mkDefault` from `services.flatpak.packages` — on a list it
       makes any consumer addition *replace* the emulator set instead of merging.
-- [ ] Resolve Ryujinx: `org.ryujinx.Ryujinx` is likely gone from Flathub.
-      Pick a maintained Switch emulator Flatpak or drop it (and its config).
+- [ ] Replace Ryujinx (`org.ryujinx.Ryujinx`). Candidate: the Ryubing fork's
+      community Flatpak `io.github.ryubing.Ryujinx` (check it is still on
+      Flathub). Port `configs/org.ryujinx.Ryujinx/` and the symlink/seed entries
+      to the new app ID's sandbox path.
+- [ ] Replace DuckStation (`org.duckstation.DuckStation`). Candidates: a
+      RetroArch PS1 core (Beetle PSX HW or SwanStation, no extra Flatpak) or
+      another standalone PS1 emulator. Remove `configs/duckstation/` and its
+      `~/.local/share/duckstation` symlink; add core/config for the choice.
 - [ ] Verify every config symlink target against the real Flatpak sandbox
-      layout, especially: DuckStation (`~/.local/share/duckstation`), mGBA,
+      layout, especially: mGBA,
       PCSX2 `inis`, Vita3K and ES-DE (`~/.config/...`).
 - [ ] Grant Flatpak filesystem access to `emulationPath` declaratively
       (nix-flatpak `overrides`) instead of relying on each app's manifest.
