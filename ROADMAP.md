@@ -31,7 +31,7 @@ Get the repo onto the same footing as fast-track-nix and settle the decisions
 that everything else depends on.
 
 - Packaging decision: Flatpak vs. nixpkgs, per emulator.
-- Placement decision: standalone flake or framework module.
+- Placement decision: standalone flake or folded into `ft-gaming`.
 - Repo standards: `CLAUDE.md`, lockfile, formatter/linter config, CI,
   renovate, review automation, `feature → testing → main` branches.
 

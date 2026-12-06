@@ -81,8 +81,9 @@ emulator from Steam with EmuDeck's configs applied.
       `configs/steam-rom-manager/`.
 
 ### Framework fit
-- [ ] Decide placement: stay a standalone flake consumed alongside
-      fast-track-nix, or upstream as a framework HM module.
+- [ ] Decide placement: stay a standalone flake, or fold into `ft-gaming`
+      (the planned standalone gaming flake being split out of fast-track-nix;
+      see the "Gaming Split" section of fast-track-nix's `Todo.md`).
 
 ### Testing & docs
 - [ ] Smoke test in `ft-testing` (at minimum: HM activation evaluates, configs
