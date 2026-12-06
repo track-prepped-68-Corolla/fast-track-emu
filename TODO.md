@@ -81,9 +81,9 @@ emulator from Steam with EmuDeck's configs applied.
       `configs/steam-rom-manager/`.
 
 ### Framework fit
-- [ ] Decide placement: stay a standalone flake, or fold into `ft-gaming`
-      (the planned standalone gaming flake being split out of fast-track-nix;
-      see the "Gaming Split" section of fast-track-nix's `Todo.md`).
+- [ ] Wiring with fast-track-nix: how consumers pull this flake in (consumer
+      opt-in vs. framework input). Tracked in the "Gaming Split" section of
+      fast-track-nix's `Todo.md`; this repo follows that decision.
 
 ### Testing & docs
 - [ ] Smoke test in `ft-testing` (at minimum: HM activation evaluates, configs
@@ -103,6 +103,17 @@ emulator from Steam with EmuDeck's configs applied.
       time.
 - [ ] Artwork lookup per game (SteamGridDB API; needs a key via sops).
 - [ ] Respect per-system extension filters and multi-disc (`.m3u`) handling.
+
+### Becoming the gaming flake
+- [ ] Choose the final repo name and rename (GitHub redirects the old URL, but
+      update flake input URLs in consumers).
+- [ ] Take over the gaming modules split out of fast-track-nix (candidates:
+      `ft.gaming`, `ft.wine`, `ft.steamConfig`, `ft.frameShell`, maybe
+      `ft.moonlight`) with their inputs, keeping the `ft.*` option names.
+- [ ] Add NixOS module outputs alongside `homeManagerModules` (most of those
+      modules have a NixOS half).
+- [ ] Point ft-testing's `wine` / `moonlight` / `steam-config` VM tests at
+      this flake.
 
 ### Emulator selection
 - [ ] Per-emulator toggles (e.g. `ft.emulation.emulators.<name>.enable`) so

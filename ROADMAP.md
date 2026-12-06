@@ -11,6 +11,10 @@ applied, a library layout, and everything launchable from Steam — expressed
 declaratively in Nix. Enable one option, switch, and the emulation setup is
 reproducible across machines, with in-app config edits still preserved.
 
+Longer term this repo becomes the framework's standalone **gaming flake**:
+the gaming modules move here out of fast-track-nix so non-gamers don't carry
+them, and the repo will likely be renamed to match.
+
 ## Where we are
 
 **Prototype.** A Home Manager module (`ft.emulation`) exists: it installs the
@@ -31,7 +35,7 @@ Get the repo onto the same footing as fast-track-nix and settle the decisions
 that everything else depends on.
 
 - Packaging decision: Flatpak vs. nixpkgs, per emulator.
-- Placement decision: standalone flake or folded into `ft-gaming`.
+- Wiring decision: how consumers pull this flake in alongside fast-track-nix.
 - Repo standards: `CLAUDE.md`, lockfile, formatter/linter config, CI,
   renovate, review automation, `feature → testing → main` branches.
 
@@ -85,7 +89,22 @@ Make it comfortable for more than one consumer to live with long-term.
 **Exit criteria:** a consumer can install a subset of emulators, and can pick
 up updated bundled configs without hand-deleting directories.
 
-### M4 — EmuDeck parity extras
+### M4 — The gaming flake
+
+Absorb the gaming modules from fast-track-nix and take the final name.
+
+- Rename the repo.
+- Move in the chosen gaming modules (`ft.gaming`, `ft.wine`, `ft.steamConfig`,
+  `ft.frameShell`, maybe `ft.moonlight`) and their inputs; add NixOS module
+  outputs.
+- Consumers (ft-testing, ft-home, ft-template) switch to this flake for gaming.
+
+*TODO.md:* Becoming the gaming flake
+
+**Exit criteria:** fast-track-nix no longer contains the moved modules; the
+moved VM tests pass against this flake; ft-home's gaming machines build.
+
+### M5 — EmuDeck parity extras
 
 - BIOS presence check per system.
 - Save/state backup or sync (possibly via `ft.rclone`).
